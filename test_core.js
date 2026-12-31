@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict");
+const C=require("./core.js");
+let s=C.initial();assert.equal(s.mood,"dormant");
+s=C.reduce(s,"presence",{count:2},0);assert.equal(s.mood,"social");assert.equal(s.visitors_seen,2);assert.equal(s.active_visitors,2);assert.equal(s.revision,1);
+s=C.reduce(s,"motion",{level:.9},1);assert.equal(s.mood,"volatile");assert.equal(s.energy,.9);assert.equal(s.memory.length,2);
+s=C.reduce(s,"presence",{count:0},2);assert.equal(s.active_visitors,0);assert.equal(s.visitors_seen,2);
+for(let i=0;i<220;i++)s=C.reduce(s,"motion",{level:0},i);assert.equal(s.memory.length,200);
+s=C.reduce(s,"reset",{},3);assert.equal(s.visitors_seen,0);assert.equal(s.mood,"dormant");assert.equal(s.revision,0);
+assert.throws(()=>C.reduce(s,"presence",{count:6}));assert.throws(()=>C.reduce(s,"motion",{level:2}));
+console.log("8 state-machine assertions passed, including history bound and reset.");
